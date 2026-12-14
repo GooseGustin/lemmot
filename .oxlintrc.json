@@ -19,7 +19,17 @@
     "jsx-a11y/no-autofocus": "off",
 
     "vitest/no-conditional-expect": "warn",
-    "vitest/expect-expect": "warn"
+    "vitest/expect-expect": "warn",
+
+    "no-restricted-imports": ["error", {
+      "patterns": [{
+        "group": ["@/studio", "@/studio/*", "**/studio", "**/studio/*"],
+        "message": "Learner code must not import the studio statically; load it with React.lazy(() => import(...)) so it stays out of the learner bundle."
+      }]
+    }]
   },
+  "overrides": [
+    { "files": ["src/studio/**", "src/studioRoutes.ts"], "rules": { "no-restricted-imports": "off" } }
+  ],
   "ignorePatterns": ["dist", "dev-dist", "coverage", "public"]
 }

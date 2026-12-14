@@ -26,3 +26,4 @@ jobs:
       - run: npm test
       # build runs `tsc --noEmit` first, so this covers the typecheck too.
       - run: npm run build
+      - run: npm run check:bundle
