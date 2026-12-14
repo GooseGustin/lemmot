@@ -16,7 +16,11 @@ Berom language of Plateau State, Nigeria. Desktop-first web app now, mobile late
   No formatter is configured.
 - `npm run check:bundle`: learner budget (125 KiB gz JS loaded up front; fails if a studio chunk loads up front).
   Raise the budget only on purpose, in the PR that needs it.
-- `npm run verify`: lint, test, build, bundle. CI (`.github/workflows/ci.yml`) runs the same on PRs and main.
+- `npm run verify`: lint, test, build, bundle. CI (`.github/workflows/ci.yml`) runs the same on PRs and main,
+  then deploys to Cloudflare Pages (PR previews, `main` to production). Setup steps: `docs/setup.md`.
+- `npm run seed:gen`: regenerates `supabase/seed.sql` from `src/content/sample.ts`. Run it after changing sample
+  content; CI fails if the seed is stale. New schema changes go in a new `supabase/migrations/NNNN_*.sql`
+  (never edit an applied migration); `.github/workflows/db.yml` validates them and applies them to staging.
 
 ## Workflow
 - `main` is protected: every change goes through a PR with green CI, squash-merged. Branch as `type/short-name`.

@@ -14,7 +14,8 @@
     "lint": "oxlint",
     "check:bundle": "node scripts/check-bundle.mjs",
     "verify": "npm run lint && npm test && npm run build && npm run check:bundle",
-    "prepare": "git config core.hooksPath .githooks || exit 0"
+    "prepare": "git config core.hooksPath .githooks || exit 0",
+    "seed:gen": "node scripts/gen-seed.mjs"
   },
   "dependencies": {
     "@fontsource/noto-sans-mono": "5.3.0",
