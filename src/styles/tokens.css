@@ -1,0 +1,99 @@
+/* Lemmot design tokens. Source of truth: the Foundations page of the design canvas.
+   Every text/background pair here meets WCAG 2.1 AA (checked on the canvas). */
+:root {
+  --bg: #F7F2EA;        /* Millet Cream */
+  --surf: #FFFDF9;      /* Clay White */
+  --tx: #1F1B18;        /* Basalt */
+  --tx2: #6E655C;       /* Dust */
+  --line: rgba(31, 27, 24, 0.10);
+  --line2: #E3DACD;
+  --sunk: #EFE8DC;
+  --lat: #C2562E;       /* Laterite: fills only */
+  --latD: #9A3F1F;      /* pressed edge */
+  --latTx: #A6461F;     /* Laterite Ink: text and links on cream */
+  --latBg: #F8E6DC;
+  --onLat: #FFFFFF;
+  --grn: #3E7B5A;       /* Highland Green */
+  --grnD: #2C5C42;
+  --grnTx: #2C5C42;
+  --grnBg: #E3EFE6;
+  --onGrn: #FFFFFF;
+  --ind: #2E3A6B;       /* Indigo Dye */
+  --indBg: #E4E7F2;
+  --gold: #E3A83B;      /* Harmattan Gold */
+  --goldBg: #F8EBCD;
+  --red: #D9534F;       /* Soft Red: icons and borders */
+  --redBtn: #B5403C;    /* Deep Red: "Not quite" button */
+  --redD: #8C2F2C;
+  --redTx: #9E3532;
+  --redBg: #FAE6E2;
+  --onRed: #FFFFFF;
+  --scrim: rgba(31, 27, 24, 0.45);
+  --shadow: 0 2px 12px rgba(60, 40, 20, 0.08);
+
+  --serif: 'Noto Serif', Georgia, serif;
+  --sans: 'Noto Sans', system-ui, sans-serif;
+  --mono: 'Noto Sans Mono', ui-monospace, monospace;
+
+  /* Type scale (mobile). Berom text never goes below line-height 1.5 so stacked
+     tone marks above and dots below never collide. */
+  --t-display: 600 32px/1.25 var(--serif);
+  --t-h1: 600 26px/1.3 var(--serif);
+  --t-h2: 600 21px/1.35 var(--serif);
+  --t-body: 400 17px/1.55 var(--sans);
+  --t-small: 500 14px/1.5 var(--sans);
+  --t-caption: 500 12px/1.5 var(--sans);
+  --berom-lesson: 600 40px/1.6 var(--sans);
+  --berom-inline: 600 28px/1.6 var(--sans);
+
+  --r-btn: 16px;
+  --r-card: 20px;
+  --r-sheet: 28px;
+  --pad: 20px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 220ms;
+  color-scheme: light;
+}
+
+:root.dark {
+  --bg: #171412;
+  --surf: #221E1B;
+  --tx: #F2ECE4;
+  --tx2: #ADA398;
+  --line: rgba(242, 236, 228, 0.12);
+  --line2: #3A332D;
+  --sunk: #2C2723;
+  --lat: #D9693F;
+  --latD: #9A4626;
+  --latTx: #E58A62;
+  --latBg: #3A2419;
+  --onLat: #1F1B18;
+  --grn: #57A07A;
+  --grnD: #356A4F;
+  --grnTx: #8FD0AC;
+  --grnBg: #1C2E24;
+  --onGrn: #1F1B18;
+  --ind: #8E9BE0;
+  --indBg: #232741;
+  --gold: #EDB955;
+  --goldBg: #3A2F18;
+  --red: #E8716C;
+  --redBtn: #E8716C;
+  --redD: #A2423E;
+  --redTx: #F2A09C;
+  --redBg: #3A2220;
+  --onRed: #1F1B18;
+  --scrim: rgba(0, 0, 0, 0.6);
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --t-display: 600 44px/1.23 var(--serif);
+    --t-h1: 600 32px/1.3 var(--serif);
+    --t-h2: 600 24px/1.33 var(--serif);
+    --berom-lesson: 600 56px/1.57 var(--sans);
+    --berom-inline: 600 32px/1.6 var(--sans);
+  }
+}
