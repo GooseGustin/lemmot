@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "jsx-a11y", "vitest", "oxc"],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": { "browser": true, "es2022": true },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "warn",
+    "react/react-in-jsx-scope": "off",
+
+    "react/purity": "warn",
+    "react/refs": "warn",
+    "react/immutability": "warn",
+    "react/set-state-in-effect": "warn",
+
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "jsx-a11y/no-autofocus": "off",
+
+    "vitest/no-conditional-expect": "warn",
+    "vitest/expect-expect": "warn"
+  },
+  "ignorePatterns": ["dist", "dev-dist", "coverage", "public"]
+}

@@ -115,7 +115,7 @@ export function RecordingStation() {
         <div className="card stack" style={{ alignItems: 'center', textAlign: 'center', padding: 32, gap: 18 }}>
           <div className="t-mono">{Math.min(idx, queue.length - 1) + 1} of {queue.length} · {item.id}</div>
           <div className="seg" style={{ width: 280 }}>
-            {(['normal', 'slow'] as Speed[]).map((s) => <button key={s} aria-selected={speed === s} onClick={() => setSpeed(s)}>{s === 'normal' ? 'Normal speed' : 'Slow and clear'}</button>)}
+            {(['normal', 'slow'] as Speed[]).map((s) => <button key={s} aria-pressed={speed === s} onClick={() => setSpeed(s)}>{s === 'normal' ? 'Normal speed' : 'Slow and clear'}</button>)}
           </div>
           <div className="berom" style={{ fontSize: 44, lineHeight: 1.5 }}>{item.spelling}</div>
           <div style={{ fontSize: 20 }}>{item.gloss[0]}</div>

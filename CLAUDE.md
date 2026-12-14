@@ -4,19 +4,33 @@ Lemmot is an audio-first web app (installable PWA) for learning, hearing and sha
 Berom language of Plateau State, Nigeria. Desktop-first web app now, mobile later.
 
 ## Commands
-- `npm run dev`: dev server (works with no backend, on bundled sample content)
-- `npm test`: unit tests (Vitest). Keep them green.
-- `npm run typecheck` / `npm run build`
+- `npm run dev`: dev server. Works with no backend on bundled sample content; Supabase needs
+  `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` in `.env.local` (copy `.env.example`).
+- `npm test`: unit tests (Vitest, config lives in `vite.config.ts`). Keep them green.
+  Single test: `npx vitest run -t "streaks"`. Lib tests sit in `src/lib/lib.test.ts`; component tests next to the
+  component (`src/features/lesson/LessonPlayer.test.tsx` shows how to mock `@/lib/audio` and force sample content).
+- `npm run typecheck` / `npm run build` (build runs `tsc --noEmit` first). `noUnusedLocals`/`noUnusedParameters`
+  are on, so an unused variable fails the build.
+- `npm run lint`: oxlint (`.oxlintrc.json`, includes jsx-a11y and React hooks). ESLint/typescript-eslint is not
+  used because it does not support TypeScript 7. Errors fail CI; warnings (React Compiler rules) are known debt.
+  No formatter is configured.
+- CI (`.github/workflows/ci.yml`) runs lint, test, build on pushes to main and on PRs.
 
 ## Where things are
 - `src/content/types.ts`: the content model. One master lexicon feeds lessons, review and the dictionary.
 - `src/content/sample.ts`: placeholder content. `src/content/repo.ts`: loads from Supabase when `.env.local` has keys, else the sample.
+  Supabase loads only `status='approved'` and `restricted=false` rows. `ContentProvider.tsx` falls back to sample on load failure.
+- `src/lib/supabase.ts`: `supabase` client (null without keys) and `hasBackend`. Import alias `@/` maps to `src/`.
 - `src/lib/`: pure logic with tests: `srs.ts` (review timing), `streak.ts` (forgiving streaks), `exercises.ts` (answer checking), `review.ts` (review sessions), `text.ts` (tone-mark-insensitive search, tone contours), `pitch.ts` (tone feedback), `recorder.ts` (mic, WAV), `audio.ts` (playback, placeholder tone hum), `progress.ts` (learner state, local-first).
 - `src/features/lesson/`: lesson player and the six v1 exercise types.
 - `src/screens/`: onboarding, Today, Learn (path), Words (dictionary), Entry, Me. `Placeholders.tsx`: Watch and Speak (next slices).
-- `src/studio/`: content tools at `/studio` (word list editor, recording station). Loaded separately from the learner app.
+- `src/studio/`: content tools at `/studio` (word list editor, recording station). `React.lazy` in `src/App.tsx`; keep
+  studio imports out of learner code. No client auth gate yet. Without Supabase it saves drafts to localStorage.
 - `supabase/migrations/`: database schema with row-level security.
 - `docs/content-inventory.md`: everything the content team must produce, and in what order.
+
+## Dependencies
+Versions are exact pins (no `^`): TypeScript 7, Vite 8, Vitest 5, React 19, react-router-dom 7. Keep them exact.
 
 ## Design source
 The approved designs and clickable prototypes live on the Claude design canvas "Lemmot Foundations"
