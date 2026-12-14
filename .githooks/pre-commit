@@ -1,0 +1,18 @@
+#!/bin/sh
+# Blocks a commit that fails lint, typecheck or tests. Installed by `npm install` (prepare script).
+# CI runs the same checks plus build and bundle budget. Don't bypass with --no-verify; fix the cause.
+# Note: checks run on the working tree, not only the staged content. Commit whole changes.
+set -e
+
+branch=$(git symbolic-ref --short -q HEAD || true)
+if [ "$branch" = "main" ]; then
+  echo "pre-commit: main is protected. Create a branch: git switch -c type/short-name" >&2
+  exit 1
+fi
+
+echo "pre-commit: lint"
+npm run --silent lint -- --quiet
+echo "pre-commit: typecheck"
+npm run --silent typecheck
+echo "pre-commit: tests"
+npm test --silent

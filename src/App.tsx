@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { createBrowserRouter, Navigate, RouterProvider, Outlet } from 'react-router-dom';
 import { ContentProvider } from '@/content/ContentProvider';
 import { useProgress } from '@/lib/progress';
@@ -12,11 +12,7 @@ import { Entry } from '@/screens/Entry';
 import { Me } from '@/screens/Me';
 import { Speak, Watch } from '@/screens/Placeholders';
 import { LessonRoute, ReviewRoute } from '@/features/lesson/LessonPlayer';
-// Content tools load separately so learners never download them.
-const Studio = lazy(() => import('@/studio/Studio').then((m) => ({ default: m.Studio })));
-const StudioHome = lazy(() => import('@/studio/Studio').then((m) => ({ default: m.StudioHome })));
-const LexiconEditor = lazy(() => import('@/studio/LexiconEditor').then((m) => ({ default: m.LexiconEditor })));
-const RecordingStation = lazy(() => import('@/studio/RecordingStation').then((m) => ({ default: m.RecordingStation })));
+import { LexiconEditor, RecordingStation, Studio, StudioHome } from './studioRoutes';
 
 function Settings() {
   const { settings } = useProgress();

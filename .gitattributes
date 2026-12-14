@@ -1,0 +1,5 @@
+* text=auto
+# Shell hooks and scripts must keep LF or sh fails on Windows checkouts.
+.githooks/* text eol=lf
+*.sh text eol=lf
+*.woff2 binary

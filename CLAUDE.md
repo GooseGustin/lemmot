@@ -14,7 +14,19 @@ Berom language of Plateau State, Nigeria. Desktop-first web app now, mobile late
 - `npm run lint`: oxlint (`.oxlintrc.json`, includes jsx-a11y and React hooks). ESLint/typescript-eslint is not
   used because it does not support TypeScript 7. Errors fail CI; warnings (React Compiler rules) are known debt.
   No formatter is configured.
-- CI (`.github/workflows/ci.yml`) runs lint, test, build on pushes to main and on PRs.
+- `npm run check:bundle`: learner budget (125 KiB gz JS loaded up front; fails if a studio chunk loads up front).
+  Raise the budget only on purpose, in the PR that needs it.
+- `npm run verify`: lint, test, build, bundle. CI (`.github/workflows/ci.yml`) runs the same on PRs and main.
+
+## Workflow
+- `main` is protected: every change goes through a PR with green CI, squash-merged. Branch as `type/short-name`.
+- Pre-commit hook (`.githooks/`, installed by `npm install`) blocks commits on main and runs lint, typecheck,
+  tests. Never bypass it with `--no-verify`; fix the cause.
+- Logic in `src/lib`: write the failing test first. New interaction: add a component test.
+- Before calling work done: `/verify`. Before a PR: the `code-reviewer` subagent. `/ship` does the whole path.
+  Use the `test-writer` subagent when a change lacks tests.
+- Commits: Conventional Commits (`feat(lesson): …`), body says why.
+- An edit hook runs oxlint on each file Claude changes; fix its errors before moving on.
 
 ## Where things are
 - `src/content/types.ts`: the content model. One master lexicon feeds lessons, review and the dictionary.
@@ -24,8 +36,10 @@ Berom language of Plateau State, Nigeria. Desktop-first web app now, mobile late
 - `src/lib/`: pure logic with tests: `srs.ts` (review timing), `streak.ts` (forgiving streaks), `exercises.ts` (answer checking), `review.ts` (review sessions), `text.ts` (tone-mark-insensitive search, tone contours), `pitch.ts` (tone feedback), `recorder.ts` (mic, WAV), `audio.ts` (playback, placeholder tone hum), `progress.ts` (learner state, local-first).
 - `src/features/lesson/`: lesson player and the six v1 exercise types.
 - `src/screens/`: onboarding, Today, Learn (path), Words (dictionary), Entry, Me. `Placeholders.tsx`: Watch and Speak (next slices).
-- `src/studio/`: content tools at `/studio` (word list editor, recording station). `React.lazy` in `src/App.tsx`; keep
-  studio imports out of learner code. No client auth gate yet. Without Supabase it saves drafts to localStorage.
+- `src/studio/`: content tools at `/studio` (word list editor, recording station). Learner code reaches it only
+  through the `React.lazy` imports in `src/studioRoutes.ts`; lint (`no-restricted-imports`) blocks any other import.
+  Studio chunks are named `studio-*` and left out of the offline precache. No client auth gate yet. Without
+  Supabase it saves drafts to localStorage.
 - `supabase/migrations/`: database schema with row-level security.
 - `docs/content-inventory.md`: everything the content team must produce, and in what order.
 
