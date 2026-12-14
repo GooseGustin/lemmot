@@ -1,0 +1,23 @@
+# Cloudflare Pages response headers.
+# Hashed build assets never change: cache them for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Font files are not hashed; cache for a week so a rebuilt subset still reaches learners.
+/fonts/*
+  Cache-Control: public, max-age=604800
+
+# The app shell and service worker must revalidate, or learners get stuck on an old version.
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=(self)
